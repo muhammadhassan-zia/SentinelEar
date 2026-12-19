@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "author": "SentinelEar",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": -4.9, "left": 4.6, "attrs": {} },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "mpu",
+      "top": -131.42,
+      "left": 194.92,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": -112.06,
+      "left": -76.57,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": 34.8,
+      "left": 224.6,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_yellow",
+      "top": 102,
+      "left": 215,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_red",
+      "top": 178.8,
+      "left": 215,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_green",
+      "top": 23.45,
+      "left": 209.8,
+      "rotate": 180,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_yellow",
+      "top": 90.65,
+      "left": 200.2,
+      "rotate": 180,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_red",
+      "top": 148.25,
+      "left": 209.8,
+      "rotate": 180,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 218.1, "left": 234.9, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn",
+      "top": 246.2,
+      "left": -57.6,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_force",
+      "top": 8.3,
+      "left": -144.2,
+      "attrs": { "label": "SIM: Force Sensor" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_mic",
+      "top": 123.5,
+      "left": -144.2,
+      "attrs": { "label": "SIM: Mic Level" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "mpu:VCC", "esp:3V3", "red", [ "v-0.92", "h-76.8", "v279.24" ] ],
+    [ "mpu:GND", "esp:GND.1", "black", [ "v-0.92", "h-28.2", "v297.7" ] ],
+    [ "mpu:SDA", "esp:D21", "green", [ "v-0.92", "h-9", "v192.4" ] ],
+    [ "mpu:SCL", "esp:D22", "yellow", [ "v-0.92", "h-18.6", "v173.1" ] ],
+    [ "oled:VCC", "esp:3V3", "red", [ "v-28.8", "h163.35", "v288" ] ],
+    [ "oled:GND", "esp:GND.1", "black", [ "v-38.4", "h182.4", "v288.1" ] ],
+    [ "oled:SDA", "esp:D21", "green", [ "v-9.6", "h124.87", "v173.2" ] ],
+    [ "oled:SCL", "esp:D22", "yellow", [ "v-19.2", "h144.3", "v153.9" ] ],
+    [ "led_green:A", "r_green:1", "green", [] ],
+    [ "r_green:2", "esp:D4", "green", [ "h-18", "v86.4", "h-48", "h-38.1" ] ],
+    [ "led_green:C", "esp:GND.2", "black", [ "h-38", "v118.8", "h-230.4", "v-51.5" ] ],
+    [ "led_yellow:A", "r_yellow:1", "yellow", [] ],
+    [ "r_yellow:2", "esp:D16", "yellow", [] ],
+    [ "led_yellow:C", "esp:GND.2", "black", [ "h-28.4", "v76.8", "h-230.4", "v-76.7" ] ],
+    [ "led_red:A", "r_red:1", "red", [] ],
+    [ "r_red:2", "esp:D17", "red", [] ],
+    [ "led_red:C", "esp:GND.2", "black", [ "h-258.8", "v-76.7" ] ],
+    [
+      "buzzer:1",
+      "esp:D26",
+      "orange",
+      [ "v13.6", "h-49.4", "v-75.7", "h-250.9", "v-144", "h48" ]
+    ],
+    [ "buzzer:2", "esp:GND.2", "black", [ "v4", "h-49.8", "v-85.3", "h-250.9", "v-76.7" ] ],
+    [ "btn:1.l", "esp:D27", "blue", [ "v-28.8", "h60", "v-124.5" ] ],
+    [ "btn:2.l", "esp:GND.3", "black", [] ],
+    [ "pot_force:VCC", "esp:3V3", "red", [ "v9.6", "h85.6", "v115.2", "h134.4", "v-48" ] ],
+    [ "pot_force:GND", "esp:GND.3", "black", [] ],
+    [ "pot_force:SIG", "esp:D34", "purple", [ "v15.5", "h105.2", "v-53.7" ] ],
+    [ "pot_mic:VCC", "esp:3V3", "red", [ "v9.6", "h220", "v-48" ] ],
+    [ "pot_mic:GND", "esp:GND.3", "black", [] ],
+    [ "pot_mic:SIG", "esp:D35", "purple", [ "v19.2", "h86", "v-153.2" ] ],
+    [ "btn:2.l", "esp:GND.2", "black", [ "h-9.6", "v-57.4", "h38.4", "v-76.7" ] ],
+    [ "r_yellow:2", "esp:D19", "gold", [ "h-37.2", "h-38.4", "v-28.7" ] ],
+    [ "r_red:2", "esp:D18", "red", [ "h-66", "v-76.8" ] ],
+    [ "pot_force:GND", "esp:GND.2", "black", [ "v19.2", "h67.2", "v48" ] ],
+    [ "pot_mic:GND", "esp:GND.2", "black", [ "v28.8", "h86.4", "v-76.7" ] ]
+  ],
+  "dependencies": {}
+}
